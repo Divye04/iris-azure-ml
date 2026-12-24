@@ -71,15 +71,16 @@ Each directory is an MLflow model and can be loaded with `mlflow.sklearn.load_mo
 
 ```python
 import mlflow.sklearn
+import pandas as pd
 
 model = mlflow.sklearn.load_model("outputs/model-v2")
 
-sample = {
-    "sepal_length": [5.1],
-    "sepal_width": [3.5],
-    "petal_length": [1.4],
-    "petal_width": [0.2],
-}
+sample = pd.DataFrame([{
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2,
+}])
 
 prediction = model.predict(sample)
 print(prediction)
@@ -134,7 +135,7 @@ Azure ML runs `python train.py` using `conda.yml`. Submitted job outputs can be 
     "data": [
       [5.1, 3.5, 1.4, 0.2],
       [7.0, 3.2, 4.7, 1.4],
-      [6.3, 3.3, 6.2, 2.5]
+      [6.3, 3.3, 6.0, 2.5]
     ]
   }
 }
