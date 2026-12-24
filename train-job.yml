@@ -1,0 +1,9 @@
+type: command
+experiment_name: iris-ci-training
+display_name: iris-training
+code: .
+command: python train.py
+compute: azureml:iris-cpu
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+  conda_file: conda.yml
